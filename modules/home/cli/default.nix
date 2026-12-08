@@ -49,10 +49,10 @@
       "--layout reverse"
       "--border"
     ];
-    # HM 26.05 option name; newer HM renames it to fileWidget.options
-    fileWidgetOptions = [
+    fileWidget.options = [
       "--preview 'bat --style=numbers --color=always {}'"
     ];
-    # no Ctrl+R opt-out in HM 26.05; atuin's zsh init (order 1000) runs after fzf's (910) and wins
+    # leave Ctrl+R to atuin
+    historyWidget.command = "";
   };
 }
