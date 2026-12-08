@@ -9,7 +9,8 @@
     "nix-command"
     "flakes"
   ];
-  nix.settings.auto-optimise-store = true;
+  # weekly store dedup via timer, instead of slowing down every build
+  nix.optimise.automatic = true;
   # flakes only; NIX_PATH and the registry already point at the flake's nixpkgs
   nix.channel.enable = false;
   nixpkgs.config.allowUnfree = true;
