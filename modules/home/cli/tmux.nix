@@ -15,7 +15,7 @@
       sensible # sane defaults
       yank # system clipboard integration
       resurrect # restore tmux sessions
-      continuum # auto-save + auto-restore
+      # continuum is loaded at the end of extraConfig, see below
       vim-tmux-navigator # seamless navigation between tmux panes and vim splits
       tmux-fzf # fzf integration
     ];
@@ -32,8 +32,11 @@
       # Resurrect settings
       set -g @resurrect-capture-pane-contents 'on'
 
-      # Continuum settings
+      # Continuum: auto-save + auto-restore. Loaded last on purpose: it hooks
+      # autosave into status-right, which the Stylix theme (sourced after the
+      # plugins list) would overwrite, and it reads @continuum-restore at load.
       set -g @continuum-restore 'on'
+      run-shell ${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/continuum.tmux
     '';
   };
 }
