@@ -5,10 +5,7 @@
     nixfmt
     unstable.claude-code
     nodejs
-    # hunspellDicts.all duplicates every dict file -> ln "File exists" in configurePhase
-    (rstudio.override {
-      hunspellDicts = builtins.removeAttrs hunspellDicts [ "all" ];
-    })
+    rstudio
   ];
 
   programs.direnv = {
