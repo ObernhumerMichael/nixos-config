@@ -3,7 +3,6 @@
   services.pipewire = {
     alsa.enable = true;
     alsa.support32Bit = true;
-    jack.enable = true;
 
     extraConfig.pipewire."virtual-sink" = {
       "context.objects" = [
