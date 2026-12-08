@@ -1,7 +1,14 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
   font = config.stylix.fonts.monospace.name;
+  # this repo, so nixd completes the options this system actually uses
+  flake = ''(builtins.getFlake "${osConfig.programs.nh.flake}")'';
 in
 {
   programs.vscode = {
@@ -72,6 +79,19 @@ in
         "redhat.telemetry.enabled" = false;
         "latex-workshop.formatting.latex" = "latexindent";
         "conventionalCommits.gitmoji" = false;
+
+        # Nix IDE: completion, hover docs and diagnostics via nixd
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "${pkgs.nixd}/bin/nixd";
+        "nix.serverSettings".nixd = {
+          formatting.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
+          nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+          options = {
+            nixos.expr = "${flake}.nixosConfigurations.laptop.options";
+            home-manager.expr = "${flake}.nixosConfigurations.laptop.options.home-manager.users.type.getSubOptions [ ]";
+          };
+        };
+
         "[markdown]" = {
           "editor.defaultFormatter" = "DavidAnson.vscode-markdownlint";
         };
