@@ -1,17 +1,16 @@
 {
     "cSpell.enabled": false,
     "conventionalCommits.scopes": [
-        "stylix",
-        "shell",
-        "apps",
-        "tools",
-        "dev",
-        "system",
-        "base",
-        "dep",
         "hosts",
+        "system",
         "security",
+        "theme",
+        "base",
+        "cli",
+        "dev",
+        "apps",
         "gnome",
-        "nextcloud"
+        "deps",
+        "repo"
     ]
 }
