@@ -3,10 +3,8 @@
 {
   programs.obs-studio = {
     enable = true;
-    plugins = [
-      pkgs.obs-studio-plugins.obs-vkcapture
-      pkgs.obs-studio-plugins.wlrobs
-    ];
+    # screen capture on GNOME uses OBS's built-in PipeWire source
+    plugins = [ pkgs.obs-studio-plugins.obs-vkcapture ];
   };
 
   home.packages = with pkgs; [
