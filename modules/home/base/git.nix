@@ -32,5 +32,8 @@
     ];
   };
 
-  programs.diff-so-fancy.enable = true;
+  programs.diff-so-fancy = {
+    enable = true;
+    enableGitIntegration = true; # sets core.pager / interactive.diffFilter
+  };
 }
