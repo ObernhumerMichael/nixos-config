@@ -10,6 +10,10 @@
       init.defaultBranch = "main";
       pull.rebase = false;
       push.autoSetupRemote = true;
+      fetch.prune = true; # drop remote branches deleted upstream
+      merge.conflictStyle = "zdiff3"; # show the common base in conflicts
+      rerere.enabled = true; # reuse recorded conflict resolutions
+      diff.algorithm = "histogram"; # more readable diffs
     };
 
     # Sign all commits and tags with the YubiKey signing subkey
