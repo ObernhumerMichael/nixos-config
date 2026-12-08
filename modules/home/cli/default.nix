@@ -35,6 +35,8 @@
   programs.zoxide.enable = true;
   programs.btop = {
     enable = true;
+    # finds libnvidia-ml in the driver runpath for the GPU panel
+    package = pkgs.btop.override { cudaSupport = true; };
     settings.vim_keys = true;
   };
   programs.eza = {
