@@ -18,6 +18,8 @@
         enable = true;
         # keep old kernels from filling the 1 GB /boot
         configurationLimit = 10;
+        # no kernel cmdline editing at the boot menu (e.g. init=/bin/sh)
+        editor = false;
       };
       efi.canTouchEfiVariables = true;
     };
