@@ -49,6 +49,7 @@ in
 
         "claudeCode.preferredLocation" = "panel";
         "claudeCode.hideOnboarding" = true;
+        "claudeCode.newLook" = true;
         "latex-workshop.latex.tools" = [
           {
             "name" = "latexmk";
